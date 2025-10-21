@@ -1,0 +1,37 @@
+<section class="blog-section">
+    <div class="container">
+        <div class="blog-box">
+            <div class="section-title-box text-center">
+                <div class="section-tagline">Berita</div>
+                <h2 class="section-title">Lihat Berita Terbaru</h2>
+            </div>
+        </div>
+        
+        <div class="row row-gutter-y-155">
+            @if($listBerita !=null)
+            @foreach ($listBerita as $item)
+            <div class="col-lg-4">
+                <div class="blog-card shadoq">
+                    <div class="blog-card-image">
+                        <img src="{{ asset($item->image) }}" onerror="this.src='{{ asset('assets/image/no_img.png') }}'" class="img-fluid shadow rounded" alt="img-22" style="height: 300px; object-fit: cover">
+                        <a href="{{ route ('base.detail-berita',['id' => $item->id]) }}"></a>
+                    </div>
+                    <div class="blog-card-date">
+                        <a href="{{ route ('base.detail-berita',['id' => $item->id]) }}">{{ date('d M Y', strtotime($item->created_at)) }}</a>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-card-meta">
+                            <span class="author">
+                               Post by <a href="{{ route ('base.detail-berita',['id' => $item->id]) }}">{{ $item->created_by }}</a>
+                            </span>
+                        </div>
+                        <h4><a href="{{ route ('base.detail-berita',['id' => $item->id]) }}">{{ $item->title }}</a></h4>
+                        <p style="height: 100px; overflow: hidden; text-overflow: ellipsis">{{ $item->description }}</p>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+            @endif
+        </div>
+    </div>
+</section>

@@ -1,0 +1,7 @@
+@extends('admin.layout_admin.app')
+@section('content')
+
+<h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Kelembagaan /</span> {{ $title }}</h4>
+
+@livewire('admin.jppa')
+@endsection
